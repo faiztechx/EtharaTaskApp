@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Task Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Team Task Manager</h1>
+      <div id="userBar"></div>
+    </header>
+
+    <main class="container">
+      <section id="authSection" class="card">
+        <h2>Login / Signup</h2>
+        <form id="authForm">
+          <input id="name" placeholder="Name (for signup)" />
+          <input id="email" type="email" placeholder="Email" required />
+          <input id="password" type="password" placeholder="Password" required />
+          <div class="row">
+            <button type="submit" data-mode="login">Login</button>
+            <button type="button" id="signupBtn">Signup</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="appSection" class="hidden">
+        <div class="grid">
+          <article class="card">
+            <h2>Dashboard</h2>
+            <div id="dashboard"></div>
+          </article>
+
+          <article class="card">
+            <h2>Create Project</h2>
+            <form id="projectForm">
+              <input id="projectName" placeholder="Project name" required />
+              <input id="projectDesc" placeholder="Description" />
+              <button type="submit">Create Project</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Your Projects</h2>
+            <ul id="projectList"></ul>
+          </article>
+
+          <article class="card">
+            <h2>Add Member (Admin)</h2>
+            <form id="memberForm">
+              <input id="memberProjectId" type="number" placeholder="Project ID" required />
+              <input id="memberUserId" type="number" placeholder="User ID" required />
+              <select id="memberRole">
+                <option value="member">member</option>
+                <option value="admin">admin</option>
+              </select>
+              <button type="submit">Add Member</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Create Task</h2>
+            <form id="taskForm">
+              <input id="taskProjectId" type="number" placeholder="Project ID" required />
+              <input id="taskTitle" placeholder="Task title" required />
+              <input id="taskAssigneeId" type="number" placeholder="Assignee user ID" />
+              <input id="taskDueDate" type="date" />
+              <select id="taskStatus">
+                <option value="todo">todo</option>
+                <option value="in_progress">in_progress</option>
+                <option value="done">done</option>
+              </select>
+              <button type="submit">Create Task</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Project Tasks</h2>
+            <form id="loadTasksForm" class="row">
+              <input id="loadProjectId" type="number" placeholder="Project ID" required />
+              <button type="submit">Load Tasks</button>
+            </form>
+            <ul id="taskList"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <p id="toast"></p>
+    <script src="app.js"></script>
+  </body>
+</html>
